@@ -72,12 +72,10 @@ var NEWS_ITEMS = [
    Put your images in a folder called "images" on GitHub.
    Use exact filenames. If an image is missing a placeholder shows. */
 var GALLERY = [
-  { src:'images/gallery1.png',  caption:'Spawn City'         },
-  { src:'images/gallery2.png',  caption:'PvP Arena'          },
-  { src:'images/gallery3.png',  caption:'Blood Moon Event'   },
-  { src:'images/gallery4.png',  caption:'Player Builds'      },
-  { src:'images/gallery5.png',  caption:'Epic Battle'        },
-  { src:'images/gallery6.png',  caption:'Season 1 Winners'   }
+  { src:'images/slide6.png',  caption:'Wither Battle' },
+  { src:'images/slide5.png',  caption:'Ender Dragon Arena' },
+  { src:'images/slide4.png',  caption:'Server In Action' },
+  { src:'images/slide1.png',  caption:'REBEL SMP' }
 ];
 
 /* ============================================================
@@ -143,21 +141,84 @@ function copyIP(){
 /* ---- gallery ---- */
 (function buildGallery(){
   var grid = g('gallery-grid'); if(!grid) return;
-  var html = '';
-  GALLERY.forEach(function(item){
-    html += '<div class="g-item reveal" onclick="openLightbox(\''+esc(item.src)+'\',\''+esc(item.caption)+'\')">';
-    html += '<img src="'+esc(item.src)+'" alt="'+esc(item.caption)+'" loading="lazy" onerror="this.style.display=\'none\'">';
-    html += '<div class="g-ph"><span class="g-ph-ico">🖼️</span><span>'+esc(item.caption)+'</span></div>';
-    html += '<div class="g-ov"><span class="g-cap">📸 '+esc(item.caption)+'</span></div>';
-    html += '</div>';
+  var html = '<div class="gallery-slideshow reveal" id="gallery-slideshow" tabindex="0" aria-roledescription="carousel" aria-label="REBEL SMP server gallery. Use the left and right arrow keys to change slides.">';
+  html += '<div class="gallery-track">';
+  GALLERY.forEach(function(item,index){
+    html += '<div class="g-slide'+(index === 0 ? ' active' : '')+'" data-slide="'+index+'" aria-hidden="'+(index === 0 ? 'false' : 'true')+'">';
+    html += '<button class="g-slide-button" type="button" onclick="openLightbox(\''+esc(item.src)+'\',\''+esc(item.caption)+'\')" aria-label="View '+esc(item.caption)+' in full screen">';
+    html += '<img src="'+esc(item.src)+'" alt="'+esc(item.caption)+'" loading="'+(index === 0 ? 'eager' : 'lazy')+'">';
+    html += '<span class="g-slide-caption">'+esc(item.caption)+'</span>';
+    html += '</button></div>';
   });
+  html += '</div>';
+  html += '<button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Previous slide">&#10094;</button>';
+  html += '<button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Next slide">&#10095;</button>';
+  html += '<div class="gallery-dots" role="tablist" aria-label="Choose gallery slide">';
+  GALLERY.forEach(function(item,index){
+    html += '<button class="gallery-dot'+(index === 0 ? ' active' : '')+'" type="button" role="tab" data-gallery-dot="'+index+'" aria-label="Show '+esc(item.caption)+'" aria-selected="'+(index === 0 ? 'true' : 'false')+'"></button>';
+  });
+  html += '</div></div>';
   grid.innerHTML = html;
-  grid.querySelectorAll('img').forEach(function(img){
-    var ph = img.nextElementSibling;
-    if(!ph) return;
-    if(img.complete && img.naturalWidth>0){ ph.style.display='none'; return; }
-    img.addEventListener('load',function(){ ph.style.display='none'; });
+
+  var slideshow = g('gallery-slideshow');
+  var slides = Array.prototype.slice.call(slideshow.querySelectorAll('.g-slide'));
+  var dots = Array.prototype.slice.call(slideshow.querySelectorAll('.gallery-dot'));
+  var current = 0;
+  var timer = null;
+
+  function showSlide(nextIndex){
+    var safeIndex = (nextIndex + slides.length) % slides.length;
+    if(safeIndex === current && slides[current].classList.contains('active')) return;
+    slides[current].classList.remove('active');
+    slides[current].setAttribute('aria-hidden','true');
+    dots[current].classList.remove('active');
+    dots[current].setAttribute('aria-selected','false');
+    current = safeIndex;
+    slides[current].classList.remove('fade-in');
+    void slides[current].offsetWidth;
+    slides[current].classList.add('active','fade-in');
+    slides[current].setAttribute('aria-hidden','false');
+    dots[current].classList.add('active');
+    dots[current].setAttribute('aria-selected','true');
+  }
+
+  function startTimer(){
+    clearInterval(timer);
+    timer = setInterval(function(){ showSlide(current + 1); }, 3000);
+  }
+
+  slideshow.querySelector('[data-gallery-prev]').addEventListener('click',function(){
+    showSlide(current - 1);
+    startTimer();
   });
+  slideshow.querySelector('[data-gallery-next]').addEventListener('click',function(){
+    showSlide(current + 1);
+    startTimer();
+  });
+  dots.forEach(function(dot,index){
+    dot.addEventListener('click',function(){
+      showSlide(index);
+      startTimer();
+    });
+  });
+  slideshow.addEventListener('mouseenter',function(){ clearInterval(timer); });
+  slideshow.addEventListener('mouseleave',startTimer);
+  slideshow.addEventListener('focusin',function(){ clearInterval(timer); });
+  slideshow.addEventListener('focusout',function(){ startTimer(); });
+  document.addEventListener('keydown',function(event){
+    if(event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+      var activeElement = document.activeElement;
+      var editing = activeElement && activeElement.matches('input, textarea, select, [contenteditable="true"]');
+      var gallerySection = g('gallery').getBoundingClientRect();
+      var galleryVisible = gallerySection.top < window.innerHeight && gallerySection.bottom > 0;
+      if(editing || (!slideshow.contains(activeElement) && !galleryVisible)) return;
+      event.preventDefault();
+      showSlide(current + (event.key === 'ArrowRight' ? 1 : -1));
+      startTimer();
+    }
+  });
+
+  startTimer();
 })();
 
 /* ---- lightbox ---- */
