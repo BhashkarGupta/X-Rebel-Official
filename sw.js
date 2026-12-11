@@ -1,5 +1,5 @@
-const CACHE_NAME = 'rebel-smp-v1';
-const CORE_ASSETS = ['./', './index.html', './style.css', './script.js'];
+const CACHE_NAME = 'rebel-smp-v4';
+const CORE_ASSETS = ['./', './index.html', './style.css', './script.js', './images/diamond-sword-cursor.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));

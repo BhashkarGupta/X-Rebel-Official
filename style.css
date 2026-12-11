@@ -7,11 +7,101 @@ body{
   font-family:'Rajdhani',sans-serif;
   overflow-x:hidden;
   line-height:1.6;
+  cursor:url("images/diamond-sword-cursor.png") 0 0,auto;
 }
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
-button{cursor:pointer;font-family:inherit;border:none;outline:none}
+button{
+  cursor:url("images/diamond-sword-cursor.png") 0 0,pointer;
+  font-family:inherit;border:none;outline:none
+}
+a,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary{
+  cursor:url("images/diamond-sword-cursor.png") 0 0,pointer;
+}
+.nav-links a,.nav-logo,.nav-cta{
+  cursor:url("images/diamond-sword-cursor.png") 0 0,pointer!important;
+}
+
+#cursor-trail{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  overflow:hidden;
+  pointer-events:none;
+}
+.cursor-spark{
+  position:fixed;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#c9ffff;
+  box-shadow:0 0 7px 3px rgba(73,245,255,.65),0 0 18px 5px rgba(0,190,255,.32);
+  pointer-events:none;
+  animation:cursorSpark .55s ease-out forwards;
+}
+@keyframes cursorSpark{
+  from{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+  to{
+    opacity:0;
+    transform:translate(-50%,-50%) translate(var(--spark-drift-x),var(--spark-drift-y)) scale(0);
+  }
+}
+
+.site-loader{
+  position:fixed;
+  inset:0;
+  z-index:10001;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at center,#180000 0%,#060000 68%);
+  opacity:1;
+  visibility:visible;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.site-loader.is-hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.loader-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.loader-ring{
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border:3px solid rgba(255,59,48,.2);
+  border-top-color:var(--red);
+  border-right-color:var(--blood);
+  border-radius:50%;
+  box-shadow:0 0 24px rgba(139,0,0,.4);
+  animation:loaderSpin 1s linear infinite;
+}
+.loader-ring img{
+  width:34px;
+  height:34px;
+  image-rendering:pixelated;
+}
+.loader-label{
+  color:var(--light);
+  font-family:'Orbitron',sans-serif;
+  font-size:.72rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  animation:loaderPulse 1.4s ease-in-out infinite;
+}
+@keyframes loaderSpin{to{transform:rotate(360deg)}}
+@keyframes loaderPulse{50%{opacity:.55}}
+
+@media(prefers-reduced-motion:reduce){
+  .site-loader,.loader-ring,.loader-label{transition:none;animation:none}
+  .cursor-spark{animation:none}
+}
 
 :focus-visible{
   outline:3px solid #ffd1a1;
@@ -212,7 +302,7 @@ button{cursor:pointer;font-family:inherit;border:none;outline:none}
   background:rgba(255,255,255,.03);color:var(--light);
   padding:11px 16px;font-family:'Orbitron',sans-serif;
   font-size:clamp(.6rem,2.5vw,.88rem);letter-spacing:1.5px;
-  cursor:pointer;border:none;
+  cursor:url("images/diamond-sword-cursor.png") 0 0,pointer;border:none;
   display:flex;align-items:center;gap:7px;
   transition:background .2s;
 }
@@ -359,7 +449,7 @@ section{position:relative;z-index:1;padding:clamp(50px,7vw,90px) 0}
   border:0;
   background:#020000;
   position:relative;
-  cursor:zoom-in;
+  cursor:url("images/diamond-sword-cursor.png") 0 0,zoom-in;
   text-align:left;
 }
 .g-slide-button img{

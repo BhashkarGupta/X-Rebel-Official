@@ -436,3 +436,53 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   });
 }
+
+(function hideSiteLoader(){
+  var loader = g('site-loader');
+  if(!loader) return;
+
+  var hidden = false;
+  function hide(){
+    if(hidden) return;
+    hidden = true;
+    loader.classList.add('is-hidden');
+  }
+
+  if(document.readyState === 'complete') hide();
+  else window.addEventListener('load',hide,{once:true});
+  window.setTimeout(hide,6000);
+})();
+
+(function addCursorTrail(){
+  if(!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var trail = document.createElement('div');
+  trail.id = 'cursor-trail';
+  trail.setAttribute('aria-hidden','true');
+  document.body.appendChild(trail);
+
+  var lastX = 0;
+  var lastY = 0;
+  var lastTime = 0;
+  document.addEventListener('pointermove',function(event){
+    if(event.pointerType === 'touch') return;
+
+    var now = performance.now();
+    var dx = event.clientX - lastX;
+    var dy = event.clientY - lastY;
+    if(now - lastTime < 34 || dx * dx + dy * dy < 36) return;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+    lastTime = now;
+
+    var spark = document.createElement('span');
+    spark.className = 'cursor-spark';
+    spark.style.left = event.clientX + 'px';
+    spark.style.top = event.clientY + 'px';
+    spark.style.setProperty('--spark-drift-x',(Math.random() * 24 - 12) + 'px');
+    spark.style.setProperty('--spark-drift-y',(Math.random() * 22 - 18) + 'px');
+    spark.addEventListener('animationend',function(){ spark.remove(); },{once:true});
+    trail.appendChild(spark);
+  });
+})();
