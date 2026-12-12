@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rebel-smp-v4';
+const CACHE_NAME = 'rebel-smp-v5';
 const CORE_ASSETS = ['./', './index.html', './style.css', './script.js', './images/diamond-sword-cursor.png'];
 
 self.addEventListener('install', (event) => {

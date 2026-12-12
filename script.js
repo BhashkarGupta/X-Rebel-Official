@@ -13,7 +13,7 @@ var DISCORD_INVITE_URL = 'https://discord.gg/mCkZDft42E';
 
 /* YouTube: paste the video ID (the part after ?v= in the URL)
    and your channel URL */
-var YT_VIDEO_ID      = 'dQw4w9WgXcQ';
+var YT_VIDEO_ID      = 'q7mfCv9yM6w';
 var YT_CHANNEL_URL   = 'https://youtube.com/@X-RebelGamerz';
 var YT_SUBSCRIBERS   = '5K';
 var YT_VIDEOS        = '200+';
@@ -135,7 +135,7 @@ function copyIP(){
   href('f-yt',      YT_CHANNEL_URL);
 
   var ytEl = g('yt-embed');
-  if(ytEl) ytEl.innerHTML = '<iframe src="https://www.youtube.com/embed/'+YT_VIDEO_ID+'?rel=0&modestbranding=1" allowfullscreen allow="encrypted-media" loading="lazy" title="REBEL SMP YouTube"></iframe>';
+  if(ytEl) ytEl.innerHTML = '<iframe src="https://www.youtube.com/embed/'+YT_VIDEO_ID+'?rel=0&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="encrypted-media" loading="lazy" title="REBEL SMP YouTube"></iframe>';
 })();
 
 /* ---- gallery ---- */
@@ -437,6 +437,39 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   });
 }
 
+function startHeroTyping(){
+  var lines = Array.prototype.slice.call(document.querySelectorAll('#hero-title [data-typing-text]'));
+  if(!lines.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+  lines.forEach(function(line){ line.textContent = ''; });
+  var lineIndex = 0;
+  var characterIndex = 0;
+
+  function typeNextCharacter(){
+    var line = lines[lineIndex];
+    var text = line.getAttribute('data-typing-text');
+    if(characterIndex < text.length){
+      line.textContent += text.charAt(characterIndex);
+      characterIndex++;
+      window.setTimeout(typeNextCharacter,110);
+      return;
+    }
+
+    if(lineIndex < lines.length - 1){
+      line.classList.remove('typing-active');
+      lineIndex++;
+      characterIndex = 0;
+      lines[lineIndex].classList.add('typing-active');
+      window.setTimeout(typeNextCharacter,180);
+    }else{
+      line.classList.remove('typing-active');
+    }
+  }
+
+  lines[0].classList.add('typing-active');
+  typeNextCharacter();
+}
+
 (function hideSiteLoader(){
   var loader = g('site-loader');
   if(!loader) return;
@@ -446,6 +479,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     if(hidden) return;
     hidden = true;
     loader.classList.add('is-hidden');
+    window.setTimeout(startHeroTyping,450);
   }
 
   if(document.readyState === 'complete') hide();

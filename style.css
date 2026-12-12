@@ -101,6 +101,7 @@ a,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
 @media(prefers-reduced-motion:reduce){
   .site-loader,.loader-ring,.loader-label{transition:none;animation:none}
   .cursor-spark{animation:none}
+  .title-rebel.typing-active::after,.title-smp.typing-active::after{animation:none}
 }
 
 :focus-visible{
@@ -267,6 +268,18 @@ a,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
   text-shadow:0 0 24px rgba(204,0,0,.65),0 0 50px rgba(139,0,0,.35);
   animation:flicker 7s 2s infinite;
 }
+.title-rebel.typing-active::after,.title-smp.typing-active::after{
+  content:'';
+  display:inline-block;
+  width:.065em;
+  height:.76em;
+  margin-left:.1em;
+  vertical-align:-.02em;
+  background:#35e5e8;
+  box-shadow:0 0 12px rgba(53,229,232,.75);
+  animation:typingCursorBlink .8s steps(2,start) infinite;
+}
+@keyframes typingCursorBlink{to{visibility:hidden}}
 .hero-tagline{
   font-size:clamp(.75rem,2vw,.95rem);
   color:#c5b5b5;letter-spacing:5px;text-transform:uppercase;
