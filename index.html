@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,6 +50,10 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
+  <div class="pixel-embers" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="hero-content">
     <div class="hero-badge">
       <span class="badge-dot"></span>
@@ -66,23 +70,25 @@
         <span id="pill-status">Checking…</span>
       </div>
       <div class="pill">
-        👥 <strong id="pill-players">—</strong>&nbsp;online
+        <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>
+        <strong id="pill-players">—</strong>&nbsp;online
       </div>
       <div class="pill">
-        💬 Discord: <strong id="pill-dc">—</strong>
+        <svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+        Discord: <strong id="pill-dc">—</strong>
       </div>
     </div>
     <div class="hero-ip">
       <div class="ip-label">SERVER IP</div>
       <button class="ip-val" onclick="copyIP()" title="Click to copy">
         <span id="ip-display">play.rebelsmp.fun</span>
-        <span style="font-size:.65rem;opacity:.5">📋</span>
+        <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg>
       </button>
       <div class="ip-port">PORT <strong id="port-display">19135</strong></div>
     </div>
     <div class="hero-btns">
-      <button class="btn-red" onclick="copyIP()">⚔️ Copy IP</button>
-      <a class="btn-outline" href="https://discord.gg/mCkZDft42E" target="_blank" id="hero-dc-btn">💬 Join Discord</a>
+      <button class="btn-red" onclick="copyIP()"><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg> Copy IP</button>
+      <a class="btn-outline" href="https://discord.gg/mCkZDft42E" target="_blank" id="hero-dc-btn"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg> Join Discord</a>
     </div>
   </div>
 </section>
@@ -102,36 +108,36 @@
         <p>From brutal PvP arenas to massive economy wars, REBEL SMP delivers a pure survival multiplayer experience driven by the community. <strong>Every season brings a fresh map, fresh chaos, and fresh legends.</strong></p>
         <p>Whether you're here to grind the economy, dominate the kill charts, or just survive — REBEL SMP is your battleground.</p>
         <div class="feats">
-          <div class="feat"><div class="feat-ico">⚔️</div>Hardcore PvP</div>
-          <div class="feat"><div class="feat-ico">💰</div>Player Economy</div>
-          <div class="feat"><div class="feat-ico">🏆</div>Tournaments</div>
-          <div class="feat"><div class="feat-ico">🗺️</div>Fresh Seasons</div>
-          <div class="feat"><div class="feat-ico">🤝</div>Clans & Alliances</div>
-          <div class="feat"><div class="feat-ico">🎁</div>Events & Rewards</div>
-          <div class="feat"><div class="feat-ico">📱</div>Bedrock Edition</div>
-          <div class="feat"><div class="feat-ico">🇮🇳</div>India-Based</div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg></div><span>Hardcore PvP</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-coin"></use></svg></div><span>Player Economy</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></div><span>Tournaments</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></div><span>Fresh Seasons</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></div><span>Clans &amp; Alliances</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-gift"></use></svg></div><span>Events &amp; Rewards</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-device"></use></svg></div><span>Bedrock Edition</span></div>
+          <div class="feat block-surface"><div class="feat-ico"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></div><span>India-Based</span></div>
         </div>
       </div>
       <div class="reveal">
         <div class="stats-grid">
-          <div class="s-card">
+          <div class="s-card block-surface">
             <div class="s-num" id="cnt-players" data-target="500">0</div>
             <div class="s-lbl">Total Players</div>
           </div>
-          <div class="s-card">
+          <div class="s-card block-surface">
             <div class="s-num" id="cnt-kills" data-target="9850">0</div>
             <div class="s-lbl">Total Kills</div>
           </div>
-          <div class="s-card">
+          <div class="s-card block-surface">
             <div class="s-num" id="cnt-season">S1</div>
             <div class="s-lbl">Current Season</div>
           </div>
-          <div class="s-card">
+          <div class="s-card block-surface">
             <div class="s-num" id="cnt-events" data-target="24">0</div>
             <div class="s-lbl">Events Held</div>
           </div>
         </div>
-        <div class="srv-bar">
+        <div class="srv-bar block-surface">
           <div class="srv-item">
             <div class="srv-lbl">IP</div>
             <div class="srv-val">play.rebelsmp.fun</div>
@@ -183,9 +189,9 @@
       <div class="sec-div"></div>
     </div>
     <div class="lb-tabs reveal">
-      <button class="lb-tab active" onclick="switchTab('balance',this)">💰 Top Balance</button>
-      <button class="lb-tab" onclick="switchTab('playtime',this)">⏱ Top Playtime</button>
-      <button class="lb-tab" onclick="switchTab('kills',this)">⚔️ Top Kills</button>
+      <button class="lb-tab active" onclick="switchTab('balance',this)"><svg class="icon" aria-hidden="true"><use href="#icon-coin"></use></svg> Top Balance</button>
+      <button class="lb-tab" onclick="switchTab('playtime',this)"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Top Playtime</button>
+      <button class="lb-tab" onclick="switchTab('kills',this)"><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg> Top Kills</button>
     </div>
     <div class="lb-panel active" id="panel-balance"></div>
     <div class="lb-panel" id="panel-playtime"></div>
@@ -207,20 +213,20 @@
         <h3>Live Discord Community</h3>
         <p>Connect with REBEL SMP players. Get announcements, find teammates, report bugs, join voice chats, and flex your wins — all in our active Discord server.</p>
         <div class="dc-counts">
-          <div class="dc-count">
+          <div class="dc-count block-surface">
             <div class="dc-count-num" id="dc-online">—</div>
             <div class="dc-count-lbl">Online Now</div>
           </div>
-          <div class="dc-count">
+          <div class="dc-count block-surface">
             <div class="dc-count-num" id="dc-total">—</div>
             <div class="dc-count-lbl">Total Visible</div>
           </div>
         </div>
-        <a class="dc-btn" id="dc-join" href="https://discord.gg/mCkZDft42E" target="_blank">💬 Join Discord</a>
+        <a class="dc-btn" id="dc-join" href="https://discord.gg/mCkZDft42E" target="_blank"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg> Join Discord</a>
       </div>
-      <div class="dc-widget-box reveal">
+      <div class="dc-widget-box block-surface reveal">
         <div class="w-head">
-          <div class="w-srv-name">⚔️ REBEL SMP</div>
+          <div class="w-srv-name"><svg class="icon" aria-hidden="true"><use href="#icon-sword"></use></svg> REBEL SMP</div>
           <div class="w-online">
             <span class="wdot"></span>
             <span id="w-online-txt">Loading…</span>
@@ -259,14 +265,14 @@
     <div class="yt-layout reveal">
       <div class="yt-embed-wrap" id="yt-embed"></div>
       <div class="yt-info">
-        <h3>▶ REBEL SMP on YouTube</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg> REBEL SMP on YouTube</h3>
         <p>Watch epic PvP highlights, season recaps, event VODs, and exclusive content. New videos every week — don't miss a thing!</p>
         <div class="yt-stats">
-          <div class="yt-stat"><div class="yt-num" id="yt-subs">1.2K</div><div class="yt-lbl">Subscribers</div></div>
-          <div class="yt-stat"><div class="yt-num" id="yt-vids">48</div><div class="yt-lbl">Videos</div></div>
-          <div class="yt-stat"><div class="yt-num" id="yt-views">50K</div><div class="yt-lbl">Views</div></div>
+          <div class="yt-stat block-surface"><div class="yt-num" id="yt-subs">1.2K</div><div class="yt-lbl">Subscribers</div></div>
+          <div class="yt-stat block-surface"><div class="yt-num" id="yt-vids">48</div><div class="yt-lbl">Videos</div></div>
+          <div class="yt-stat block-surface"><div class="yt-num" id="yt-views">50K</div><div class="yt-lbl">Views</div></div>
         </div>
-        <a class="yt-btn" id="yt-ch-btn" href="https://youtube.com/@X-RebelGamerz" target="_blank">▶ Visit Channel</a>
+        <a class="yt-btn" id="yt-ch-btn" href="https://youtube.com/@X-RebelGamerz" target="_blank"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg> Visit Channel</a>
       </div>
     </div>
   </div>
@@ -307,6 +313,26 @@
 </footer>
 
 <div id="toast"></div>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="icon-sword" viewBox="0 0 16 16"><path d="M12 1h3v3l-1 1v2h-2v2h-2v2H8v2H6v-2H4v-2h2V7h2V5h2V3h2zM3 10l3 3-1 1-1-1-2 2H1v-1l2-2-1-1z"/></symbol>
+  <symbol id="icon-users" viewBox="0 0 16 16"><path d="M3 1h3v1h1v4H6v1H3V6H2V2h1zm7 2h3v1h1v3h-1v1h-3V7H9V4h1zM1 9h7v1h1v5H0v-5h1zm9 1h4v1h1v4h-5v-1H9v-3h1z"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 16 16"><path d="M2 2h12v1h1v8h-1v1H8l-4 3v-3H2v-1H1V3h1zm2 3v1h8V5zm0 3v1h6V8z"/></symbol>
+  <symbol id="icon-clipboard" viewBox="0 0 16 16"><path d="M5 1h6v1h2v1h1v12H2V3h1V2h2zm1 2v2h4V3zm-2 4v1h8V7zm0 3v1h8v-1zm0 3v1h5v-1z"/></symbol>
+  <symbol id="icon-coin" viewBox="0 0 16 16"><path d="M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zm1 3v2h1v1h4V6H7V5h4V4zm1 5H5v2h1v1h4v-1h1V8h-1V7H6z"/></symbol>
+  <symbol id="icon-trophy" viewBox="0 0 16 16"><path d="M4 1h8v2h2v1h1v4h-1v2h-3v2h2v2H3v-2h2v-2H2V8H1V4h1V3h2zm-1 4v2h1V5zm9 0v2h1V5z"/></symbol>
+  <symbol id="icon-map" viewBox="0 0 16 16"><path d="M1 2h4v1h2V2h3v1h2V2h3v12h-4v-1H9v1H6v-1H4v1H1zm2 2v7h1v-1h2V4H5v1H4V4zm6 0v7h1V9h2V4h-1v1h-1V4z"/></symbol>
+  <symbol id="icon-gift" viewBox="0 0 16 16"><path d="M1 6h14v3h-1v6H2V9H1zm1-3h3V1h2l1 1 1-1h2v2h3v3H2zm4 0v2h1V3zm3 0v2h1V3zM4 9v4h3V9zm5 0v4h3V9z"/></symbol>
+  <symbol id="icon-device" viewBox="0 0 16 16"><path d="M4 1h8v1h1v12h-1v1H4v-1H3V2h1zm1 2v9h6V3zm2 10v1h2v-1z"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 16 16"><path d="M6 1h4v1h2v1h1v2h1v4h-1v2h-1v2h-2v1H6v-1H4v-1H3v-2H2V6h1V4h1V3h2zm1 3v5h1v1h4V8h-3V4z"/></symbol>
+  <symbol id="icon-play" viewBox="0 0 16 16"><path d="M2 1h3v1h2v1h2v1h2v1h2v1h2v3h-2v1h-2v1H9v1H7v1H5v1H2z"/></symbol>
+  <symbol id="icon-flame" viewBox="0 0 16 16"><path d="M8 1h2v3h2v2h2v3h1v3h-1v2h-2v1H4v-1H2v-2H1V9h1V7h2v3h1V6h2V3h1zm0 8H7v2H6v2h4v-1h1v-2H9v-1z"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 16 16"><path d="M2 2h2V1h2v1h4V1h2v1h2v9h-1v2h-2v1H9v1H7v-1H5v-1H3v-2H2zm2 2v6h1v2h2v1h2v-1h2v-2h1V4h-2v1H6V4z"/></symbol>
+  <symbol id="icon-bolt" viewBox="0 0 16 16"><path d="M8 1h6v2h-1v2h-1v2h2v2h-1v2h-1v2h-1v2H8v-3h1v-2h1V9H6V7h1V5h1z"/></symbol>
+  <symbol id="icon-crown" viewBox="0 0 16 16"><path d="M1 3h2v2h2V4h2V2h2v2h2v1h2V3h2v7h-1v2H2v-2H1zm3 8v1h8v-1z"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 16 16"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 5v7h10V6zm2 2h2v2H5zm4 0h2v2H9z"/></symbol>
+  <symbol id="icon-warning" viewBox="0 0 16 16"><path d="M7 1h2v2h1v2h1v2h1v2h1v2h1v3H1v-3h1v-2h1V7h1V5h1V3h1zm0 4v4h2V5zm0 6v2h2v-2z"/></symbol>
+</svg>
 
 <script src="script.js" defer></script>
 </body>

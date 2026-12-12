@@ -45,16 +45,16 @@ var LB_KILLS = [
 
 /* Hall of Flame — exactly 5 legends */
 var HALL_OF_FAME = [
-  { icon:'🔥', title:'Season 1 Champion',    name:'BloodReaper', desc:'Dominated Season 1 with 847 kills and the most feared name on the server.' },
-  { icon:'💰', title:'Richest Player',        name:'SteveKing',   desc:'Built an empire worth over $2.4 million through trading and grinding.' },
-  { icon:'🛡️', title:'Last Man Standing',    name:'PhantomX',    desc:'Survived three server wipes without losing a single item.' },
-  { icon:'⚡', title:'Fastest Kill Streak',  name:'IronFang',    desc:'Achieved a 50-kill streak in a single session during the Blood Moon event.' },
-  { icon:'👑', title:'OG Rebel',             name:'NightOwl99',  desc:'One of the first 10 players ever to join REBEL SMP. A true legend.' }
+  { icon:'flame', title:'Season 1 Champion',  name:'BloodReaper', desc:'Dominated Season 1 with 847 kills and the most feared name on the server.' },
+  { icon:'coin',  title:'Richest Player',     name:'SteveKing',   desc:'Built an empire worth over $2.4 million through trading and grinding.' },
+  { icon:'shield',title:'Last Man Standing', name:'PhantomX',    desc:'Survived three server wipes without losing a single item.' },
+  { icon:'bolt',  title:'Fastest Kill Streak',name:'IronFang',    desc:'Achieved a 50-kill streak in a single session during the Blood Moon event.' },
+  { icon:'crown', title:'OG Rebel',           name:'NightOwl99',  desc:'One of the first 10 players ever to join REBEL SMP. A true legend.' }
 ];
 
 /* Latest News */
 var NEWS_FEATURED = {
-  emoji: '🔥',
+  icon:  'flame',
   tag:   'ANNOUNCEMENT',
   title: 'Season 4 is Coming — The Map Resets!',
   body:  'The REBEL SMP Season 4 map reset is officially confirmed! A brand new world, new rules, new events, and new legends. Season 1 closes on July 31st. Prepare for the chaos.',
@@ -88,6 +88,11 @@ function g(id){ return document.getElementById(id); }
 function txt(id,v){ var e=g(id); if(e) e.textContent=v; }
 function href(id,v){ var e=g(id); if(e) e.href=v; }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function iconSvg(name,className){
+  var validIcons = ['sword','users','chat','clipboard','coin','trophy','map','gift','device','clock','play','flame','shield','bolt','crown','calendar','warning'];
+  if(validIcons.indexOf(name) === -1) name = 'sword';
+  return '<svg class="icon'+(className ? ' '+className : '')+'" aria-hidden="true" focusable="false"><use href="#icon-'+name+'"></use></svg>';
+}
 
 /* ---- toast ---- */
 function toast(msg){
@@ -141,7 +146,7 @@ function copyIP(){
 /* ---- gallery ---- */
 (function buildGallery(){
   var grid = g('gallery-grid'); if(!grid) return;
-  var html = '<div class="gallery-slideshow reveal" id="gallery-slideshow" tabindex="0" aria-roledescription="carousel" aria-label="REBEL SMP server gallery. Use the left and right arrow keys to change slides.">';
+  var html = '<div class="gallery-slideshow block-surface reveal" id="gallery-slideshow" tabindex="0" aria-roledescription="carousel" aria-label="REBEL SMP server gallery. Use the left and right arrow keys to change slides.">';
   html += '<div class="gallery-track">';
   GALLERY.forEach(function(item,index){
     html += '<div class="g-slide'+(index === 0 ? ' active' : '')+'" data-slide="'+index+'" aria-hidden="'+(index === 0 ? 'false' : 'true')+'">';
@@ -236,12 +241,11 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLight
 /* ---- podium builder ---- */
 function buildPodium(panelId, players, label){
   var el = g(panelId); if(!el) return;
-  var medals = ['🥇','🥈','🥉'];
   var html = '<div class="podium">';
   players.slice(0,3).forEach(function(p,i){
     var av = 'https://mc-heads.net/avatar/'+encodeURIComponent(p.avatar||p.name)+'/60';
-    html += '<div class="p-card r'+(i+1)+' reveal">';
-    html += '<div class="p-medal">'+medals[i]+'</div>';
+    html += '<div class="p-card block-surface r'+(i+1)+' reveal">';
+    html += '<div class="p-medal" role="img" aria-label="Rank '+(i+1)+'">'+(i+1)+'</div>';
     html += '<div class="p-avatar"><img src="'+esc(av)+'" alt="'+esc(p.name)+'" onerror="this.style.display=\'none\'"></div>';
     html += '<div class="p-name">'+esc(p.name)+'</div>';
     html += '<div class="p-val">'+esc(p.value)+'</div>';
@@ -273,12 +277,12 @@ function switchTab(id, btn){
 /* ---- Hall of Fame ---- */
 (function buildHOF(){
   var el = g('hof-wrap'); if(!el) return;
-  var html = '<div class="hof reveal">';
-  html += '<div class="hof-hdr"><h3>🔥 Hall of Flame</h3><p>Legends of REBEL SMP</p></div>';
+  var html = '<div class="hof block-surface reveal">';
+  html += '<div class="hof-hdr"><h3>'+iconSvg('flame')+' Hall of Flame</h3><p>Legends of REBEL SMP</p></div>';
   html += '<div class="hof-grid">';
   HALL_OF_FAME.slice(0,5).forEach(function(h){
-    html += '<div class="hof-card">';
-    html += '<div class="hof-ico">'+h.icon+'</div>';
+    html += '<div class="hof-card block-surface">';
+    html += '<div class="hof-ico">'+iconSvg(h.icon)+'</div>';
     html += '<div class="hof-ttl">'+esc(h.title)+'</div>';
     html += '<div class="hof-name">'+esc(h.name)+'</div>';
     html += '<div class="hof-desc">'+esc(h.desc)+'</div>';
@@ -292,20 +296,20 @@ function switchTab(id, btn){
 (function buildNews(){
   var el = g('news-layout'); if(!el) return;
   var f = NEWS_FEATURED;
-  var html = '<div class="news-feat reveal">';
-  html += '<div class="news-thumb">'+f.emoji+'</div>';
+  var html = '<div class="news-feat block-surface reveal">';
+  html += '<div class="news-thumb">'+iconSvg(f.icon)+'</div>';
   html += '<div class="news-body">';
   html += '<span class="news-tag">'+esc(f.tag)+'</span>';
   html += '<h3>'+esc(f.title)+'</h3>';
   html += '<p>'+esc(f.body)+'</p>';
-  html += '<div class="news-date">📅 '+esc(f.date)+'</div>';
+  html += '<div class="news-date">'+iconSvg('calendar')+' '+esc(f.date)+'</div>';
   html += '</div></div>';
   html += '<div class="news-list">';
   NEWS_ITEMS.forEach(function(n){
-    html += '<div class="n-item reveal">';
+    html += '<div class="n-item block-surface reveal">';
     html += '<span class="news-tag">'+esc(n.tag)+'</span>';
     html += '<h4>'+esc(n.title)+'</h4>';
-    html += '<div class="news-date">📅 '+esc(n.date)+'</div>';
+    html += '<div class="news-date">'+iconSvg('calendar')+' '+esc(n.date)+'</div>';
     html += '</div>';
   });
   html += '</div>';
@@ -347,21 +351,21 @@ function fetchServerStatus(){
       var dot = document.querySelector('.pill.live .pill-dot');
       if(online){
         if(dot){ dot.style.background='#00ff88'; dot.style.boxShadow='0 0 5px #00ff88'; }
-        txt('pill-status','🟢 Online');
+        txt('pill-status','Online');
         txt('pill-players', pl);
-        txt('about-status','🟢 Online');
+        txt('about-status','Online');
         txt('about-players', pl+' / '+mx);
       } else {
         if(dot){ dot.style.background='#ff4444'; dot.style.boxShadow='0 0 5px #ff4444'; }
-        txt('pill-status','🔴 Offline');
+        txt('pill-status','Offline');
         txt('pill-players','0');
-        txt('about-status','🔴 Offline');
+        txt('about-status','Offline');
         txt('about-players','0 / 0');
       }
     })
     .catch(function(){
-      txt('pill-status','⚠ Error');
-      txt('about-status','⚠ Error');
+      txt('pill-status','Status unavailable');
+      txt('about-status','Status unavailable');
     });
 }
 fetchServerStatus();
@@ -422,10 +426,10 @@ function showDcFallback(msg){
   if(!list) return;
   list.innerHTML =
     '<div class="dc-msg">'
-    +'<div style="font-size:2rem;margin-bottom:8px">💬</div>'
+    +'<div class="dc-msg-ico">'+iconSvg('chat')+'</div>'
     +'<div style="color:#dcddde;font-weight:700;margin-bottom:6px">Join REBEL SMP Discord</div>'
     +'<div style="color:#555;font-size:.74rem;margin-bottom:14px;max-width:220px;line-height:1.5">'+esc(msg||'')+'</div>'
-    +'<a href="'+esc(DISCORD_INVITE_URL)+'" target="_blank" style="display:inline-block;background:#5865f2;color:#fff;padding:9px 20px;border-radius:6px;font-size:.8rem;font-weight:700;letter-spacing:1px">JOIN DISCORD →</a>'
+    +'<a class="dc-fallback-btn" href="'+esc(DISCORD_INVITE_URL)+'" target="_blank">JOIN DISCORD →</a>'
     +'</div>';
 }
 fetchDiscord();
