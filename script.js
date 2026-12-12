@@ -443,7 +443,11 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 function startHeroTyping(){
   var lines = Array.prototype.slice.call(document.querySelectorAll('#hero-title [data-typing-text]'));
-  if(!lines.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if(!lines.length) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    lines.forEach(function(line){ line.classList.remove('typing-pending'); });
+    return;
+  }
 
   lines.forEach(function(line){ line.textContent = ''; });
   var lineIndex = 0;
@@ -453,7 +457,7 @@ function startHeroTyping(){
     var line = lines[lineIndex];
     var text = line.getAttribute('data-typing-text');
     if(characterIndex < text.length){
-      line.textContent += text.charAt(characterIndex);
+      line.appendChild(document.createTextNode(text.charAt(characterIndex)));
       characterIndex++;
       window.setTimeout(typeNextCharacter,110);
       return;
@@ -463,6 +467,7 @@ function startHeroTyping(){
       line.classList.remove('typing-active');
       lineIndex++;
       characterIndex = 0;
+      lines[lineIndex].classList.remove('typing-pending');
       lines[lineIndex].classList.add('typing-active');
       window.setTimeout(typeNextCharacter,180);
     }else{
@@ -470,6 +475,7 @@ function startHeroTyping(){
     }
   }
 
+  lines[0].classList.remove('typing-pending');
   lines[0].classList.add('typing-active');
   typeNextCharacter();
 }
@@ -483,7 +489,7 @@ function startHeroTyping(){
     if(hidden) return;
     hidden = true;
     loader.classList.add('is-hidden');
-    window.setTimeout(startHeroTyping,450);
+    startHeroTyping();
   }
 
   if(document.readyState === 'complete') hide();
