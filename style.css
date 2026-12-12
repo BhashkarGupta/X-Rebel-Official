@@ -282,7 +282,7 @@ a,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
   animation:fadeDown .6s ease both;
 }
 .badge-dot{
-  width:7px;height:7px;border-radius:50%;
+  width:7px;height:7px;border-radius:0;image-rendering:pixelated;
   background:#00ff88;box-shadow:0 0 5px #00ff88;
   flex-shrink:0;animation:blink 1.5s infinite;
 }
@@ -328,7 +328,7 @@ a,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
   border-radius:20px;padding:5px 13px;
   font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:1px;color:#c5b5b5;
 }
-.pill-dot{width:6px;height:6px;border-radius:50%;background:#333;flex-shrink:0}
+.pill-dot{width:7px;height:7px;border-radius:0;background:#333;flex-shrink:0;image-rendering:pixelated}
 .pill.live .pill-dot{background:#00ff88;box-shadow:0 0 5px #00ff88;animation:blink 1.8s infinite}
 .pill strong{color:var(--light)}
 
@@ -414,8 +414,11 @@ section{position:relative;z-index:1;padding:clamp(50px,7vw,90px) 0}
   background:linear-gradient(90deg,transparent,var(--red),transparent);
 }
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal{opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1s ease-out,transform 1s cubic-bezier(.16,1,.3,1)}
 .reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
 
 /* ===================== ABOUT ===================== */
 #about,#gallery,#leaderboard,#discord,#news,#youtube{
